@@ -1020,20 +1020,36 @@ public static void registerTests(RegisterGameTestsEvent event) {
 
 ## Running Game Tests
 
-Game Tests can be run using the `/test` command. The `test` command is highly configurable; however, only a few are of importance to running tests:
+Game Tests can be run using the `/test` command. The following subcommands run tests:
 
-| Subcommand  | Description                                           |
-|:-----------:|:------------------------------------------------------|
-| `run`       | Runs all tests matching the selector: `run <tests>`.  |
-| `runclosest`| Runs the nearest test to the player within 15 blocks. |
-| `runthese`  | Runs tests within 250 blocks of the player.           |
-| `runfailed` | Runs all tests that failed in the previous run.       |
+| Subcommand    | Description                                                                                        |
+|:-------------:|:---------------------------------------------------------------------------------------------------|
+| `run`         | Runs all tests matching the selector: `run <tests>`.                                               |
+| `runmultiple` | Runs all tests matching the selector, with the given number of copies of each: `runmultiple <tests> [amount]`. |
+| `runclosest`  | Runs the nearest test to the player within 15 blocks.                                              |
+| `runthese`    | Runs tests within 250 blocks of the player.                                                        |
+| `runthat`     | Runs the test the player is looking at.                                                            |
+| `runfailed`   | Runs all tests that failed in the previous run. `runfailed true` only runs the required ones.      |
 
 :::note
 Subcommands follow the test command: `/test <subcommand>`.
 :::
 
 The selector of `run` matches test instance IDs, using `*` and `?` as wildcards. A selector without a namespace defaults to the `minecraft` namespace. For example, `/test run examplemod:example_test` runs a single test, `/test run examplemod:*` runs all tests in the `examplemod` namespace, and `/test run *:*` runs all available tests.
+
+All of the above except `runmultiple` take two optional arguments after the subcommand (and after the selector or `true`, if any): `<numberOfTimes> <untilFailed>`. Each test is run up to `numberOfTimes` times (`0` means no limit), and if `untilFailed` is `true`, it stops at the first failure. For example, `/test runclosest 10 true` runs the nearest test up to 10 times or until it fails. `run` and `runfailed` additionally take `<rotationSteps>`, the number of 90 degree clockwise rotations (0 to 3) to apply to the test structures, and `<testsPerRow>`, how many tests are placed in a row (8 by default).
+
+The `test` command also has subcommands to manage the tests placed in the world:
+
+| Subcommand                                  | Description                                                                                         |
+|:-------------------------------------------:|:----------------------------------------------------------------------------------------------------|
+| `verify`                                    | Runs each test matching the selector 100 times in each rotation to check that it passes consistently: `verify <tests>`. |
+| `stop`                                      | Stops all running tests.                                                                            |
+| `resetclosest`, `resetthese`, `resetthat`   | Places the structure of the nearest test, the tests within 250 blocks, or the looked-at test again. |
+| `clearthese`, `clearthat`                   | Removes the tests within 250 blocks or the looked-at test, along with their structures.             |
+| `clearall`                                  | Removes all tests within 250 blocks, or the given radius (up to 1024): `clearall [radius]`.         |
+| `create`                                    | Creates an empty test structure (5x5x5 by default) for the given test: `create <id> [width] [height depth]`. |
+| `pos`                                       | Shows the position of the looked-at block relative to its test structure (see [above][pos]).        |
 
 ## Buildscript Configurations
 
@@ -1054,5 +1070,6 @@ property 'neoforge.enableGameTest', 'true'
 
 [datapacks]: ../resources/index.md#data
 [registered]: ../concepts/registries.md#methods-for-registering
+[pos]: #relative-positioning
 [test]: #running-game-tests
 [event]: ../concepts/events.md#registering-an-event-handler
