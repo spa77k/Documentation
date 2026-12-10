@@ -1021,10 +1021,17 @@ The `test` command also has subcommands to manage the tests placed in the world:
 | `resetclosest`, `resetthese`, `resetthat` | Places the structure of the nearest test, the tests within 250 blocks, or the looked-at test again.                     |
 | `clearthese`, `clearthat`                 | Removes the tests within 250 blocks or the looked-at test, along with their structures.                                 |
 | `clearall`                                | Removes all tests within 250 blocks, or the given radius (up to 1024): `clearall [radius]`.                             |
-| `create`                                  | Creates an empty test structure (5x5x5 by default) for the given test: `create <id> [width] [height depth]`.            |
-| `pos`                                     | Shows the position of the looked-at block relative to its test structure (see [above][pos]).                            |
 
-When `SharedConstants#IS_RUNNING_IN_IDE` is `true` (set by NeoForge outside of production), the `test` command also has subcommands to write a test structure, such as one made with `create`, to an SNBT file. `export <test>` exports the saved structure of the given test instance, while `exportclosest`, `exportthese`, and `exportthat` first save the structure of the nearest test, the tests within 250 blocks, or the looked-at test, and then export it. The files are written to `<namespace>/structure/<path>.snbt` within `StructureUtils#testStructuresDir`, which defaults to `Minecraft.Server/src/test/convertables/data` relative to the working directory.
+## Creating Test Structures In-Game
+
+The `test` command also has subcommands to create the structures for Game Tests in-game:
+
+| Subcommand | Description                                                                                                  |
+|:----------:|:-------------------------------------------------------------------------------------------------------------|
+| `create`   | Creates an empty test structure (5x5x5 by default) for the given test: `create <id> [width] [height depth]`. |
+| `pos`      | Shows the position of the looked-at block relative to its test structure (see [above][pos]).                 |
+
+When `SharedConstants#IS_RUNNING_IN_IDE` is `true` (set by NeoForge outside of production), there are also subcommands to write a test structure, such as one made with `create`, to an SNBT file. `export <test>` exports the saved structure of the given test instance, while `exportclosest`, `exportthese`, and `exportthat` first save the structure of the nearest test, the tests within 250 blocks, or the looked-at test, and then export it. The files are written to `<namespace>/structure/<path>.snbt` within `StructureUtils#testStructuresDir`, which defaults to `Minecraft.Server/src/test/convertables/data` relative to the working directory.
 
 ## Buildscript Configurations
 
